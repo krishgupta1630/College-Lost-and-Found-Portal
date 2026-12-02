@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost &amp; Found Portal | University Reconnect Desk</title>
+  <meta name="description" content="Official college lost and found portal. Search, report, and claim lost personal belongings across university libraries, halls, and campus facilities.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Campus Lost &amp; Found Logo" class="brand-logo">
+        <span class="brand-text">Campus<span style="color: var(--primary);">Lost&amp;Found</span></span>
+        <span class="brand-badge">Official</span>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Browse Items</a></li>
+        <li><a href="report.html" class="nav-link">Report Item</a></li>
+        <li><a href="admin.html" class="nav-link">Admin Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="report.html" class="btn btn-primary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Report Item</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">
+        <span></span> University Campus Lost &amp; Found Central Hub
+      </div>
+      <h1 class="hero-title">
+        Reuniting Campus With What <span class="gradient-text">Matters Most</span>
+      </h1>
+      <p class="hero-subtitle">
+        Lost something in the library or found an item in the cafeteria? Browse active listings, search by campus location, or file a quick report.
+      </p>
+
+      <!-- Live Campus Counter Ribbon -->
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div>
+            <div id="stat-total" class="hero-stat-num">--</div>
+            <div class="hero-stat-label">Total Listings</div>
+          </div>
+        </div>
+        <div class="hero-stat-item">
+          <div>
+            <div id="stat-lost" class="hero-stat-num" style="color: #fbbf24;">--</div>
+            <div class="hero-stat-label">Lost Reports</div>
+          </div>
+        </div>
+        <div class="hero-stat-item">
+          <div>
+            <div id="stat-found" class="hero-stat-num" style="color: #34d399;">--</div>
+            <div class="hero-stat-label">Found Belongings</div>
+          </div>
+        </div>
+        <div class="hero-stat-item">
+          <div>
+            <div id="stat-returned" class="hero-stat-num" style="color: #38bdf8;">--</div>
+            <div class="hero-stat-label">Reunited Items</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content & Browse Directory -->
+  <main class="container" style="padding-bottom: 3rem;">
+    <!-- Search & Filter Card -->
+    <div class="filter-card">
+      <div class="search-row">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Search keywords (e.g. calculator, keys, hydroflask, library, blue notebook)..."
+            autocomplete="off"
+          >
+        </div>
+        <a href="report.html" class="btn btn-primary" style="white-space: nowrap;">
+          <span>+ Post New Report</span>
+        </a>
+      </div>
+
+      <div class="filter-row">
+        <!-- Type Filter Pills -->
+        <div class="type-pills">
+          <button class="type-pill active" data-type="all">All Items</button>
+          <button class="type-pill" data-type="lost">Lost Only</button>
+          <button class="type-pill" data-type="found">Found Only</button>
+        </div>
+
+        <!-- Dropdowns -->
+        <div class="dropdown-group">
+          <!-- Category -->
+          <div class="select-wrapper">
+            <select id="category-filter" class="custom-select">
+              <option value="">All Categories</option>
+            </select>
+            <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <!-- Location -->
+          <div class="select-wrapper">
+            <select id="location-filter" class="custom-select">
+              <option value="">All Locations</option>
+            </select>
+            <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <!-- Status -->
+          <div class="select-wrapper" style="min-width: 140px;">
+            <select id="status-filter" class="custom-select">
+              <option value="all">All Statuses</option>
+              <option value="active">Active Only</option>
+              <option value="claimed">Claimed</option>
+              <option value="returned">Returned</option>
+            </select>
+            <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <!-- Reset Filter -->
+          <button id="reset-filters-btn" class="btn btn-outline btn-sm" title="Reset all search filters">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Items Grid Section -->
+    <div class="items-header">
+      <div id="results-count" class="items-count">Loading campus listings...</div>
+    </div>
+
+    <div id="items-grid" class="grid">
+      <!-- Items dynamically injected by browse.js -->
+    </div>
+
+    <!-- Pagination Controls -->
+    <div id="pagination-container" class="pagination">
+      <!-- Pagination buttons injected by browse.js -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <img src="assets/logo.svg" alt="Logo" width="28" height="28">
+        <span style="font-weight: 600; color: #fff;">College Lost &amp; Found Portal</span>
+      </div>
+      <div style="display: flex; gap: 1.5rem; font-size: 0.85rem;">
+        <a href="index.html" style="color: var(--text-muted); hover: color #fff;">Browse Directory</a>
+        <a href="report.html" style="color: var(--text-muted);">Report an Item</a>
+        <a href="admin.html" style="color: var(--text-muted);">Admin Portal</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Campus Safety &amp; Student Affairs. Built with FastAPI, SQLModel, and Modern Vanilla Web.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/common.js"></script>
+  <script type="module" src="js/browse.js"></script>
+</body>
+</html>
