@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Item | College Lost &amp; Found Portal</title>
+  <meta name="description" content="File a report for a lost or found item on college campus. Upload images, specify campus location, and add contact details.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Campus Lost &amp; Found Logo" class="brand-logo">
+        <span class="brand-text">Campus<span style="color: var(--primary);">Lost&amp;Found</span></span>
+        <span class="brand-badge">Official</span>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Browse Items</a></li>
+        <li><a href="report.html" class="nav-link active">Report Item</a></li>
+        <li><a href="admin.html" class="nav-link">Admin Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <span>‹ Back to Directory</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Form Layout -->
+  <main class="container form-page-layout">
+    <div class="form-container">
+      <div class="form-header">
+        <h1 id="form-page-title">Report a Lost Item</h1>
+        <p>Help our campus community reconnect lost items with their rightful owners.</p>
+        
+        <!-- Type Selection Toggle -->
+        <div class="report-type-toggle" style="display: flex; justify-content: center; margin-top: 1.5rem;">
+          <div class="type-pills" style="padding: 0.35rem;">
+            <button type="button" class="type-pill active" data-type="lost" style="padding: 0.65rem 1.75rem; font-size: 0.95rem;">
+              • I Lost Something
+            </button>
+            <button type="button" class="type-pill" data-type="found" style="padding: 0.65rem 1.75rem; font-size: 0.95rem;">
+              ✓ I Found an Item
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form id="report-item-form">
+        <input type="hidden" id="item-type" value="lost">
+
+        <!-- Title -->
+        <div class="form-group">
+          <label for="item-title" class="form-label">
+            Item Title / Brief Name <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="item-title" 
+            class="form-control" 
+            placeholder="e.g. Navy Blue Hydro Flask with Stickers, or AirPods Pro Case" 
+            required 
+            maxlength="120"
+          >
+        </div>
+
+        <!-- Category & Date Grid -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="item-category" class="form-label">
+              Category <span class="required">*</span>
+            </label>
+            <select id="item-category" class="form-control" required>
+              <option value="">Loading categories...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-date" class="form-label">
+              Date (When Lost or Found) <span class="required">*</span>
+            </label>
+            <input type="date" id="item-date" class="form-control" required>
+          </div>
+        </div>
+
+        <!-- Campus Location -->
+        <div class="form-group">
+          <label for="item-location" class="form-label">
+            Campus Location <span class="required">*</span>
+          </label>
+          <select id="item-location" class="form-control" required>
+            <option value="">Loading locations...</option>
+          </select>
+        </div>
+
+        <!-- Custom location if Other -->
+        <div id="custom-location-wrapper" class="form-group" style="display: none;">
+          <label for="custom-location" class="form-label">
+            Specific Location Details <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="custom-location" 
+            class="form-control" 
+            placeholder="e.g. Physics Hallway Room 402, bench outside Engineering Building"
+          >
+        </div>
+
+        <!-- Reporter & Contact Grid -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="item-reporter" class="form-label">
+              Your Name (Optional)
+            </label>
+            <input 
+              type="text" 
+              id="item-reporter" 
+              class="form-control" 
+              placeholder="e.g. Alex Rivera or Student Staff"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="item-contact" class="form-label">
+              Contact Info (Email or Phone) <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="item-contact" 
+              class="form-control" 
+              placeholder="e.g. student@college.edu or 555-0199" 
+              required
+            >
+          </div>
+        </div>
+
+        <!-- Image Upload Zone -->
+        <div class="form-group">
+          <label class="form-label">
+            Item Photograph (Recommended)
+          </label>
+          <div id="image-dropzone" class="dropzone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <div class="dropzone-text">Click to choose image or drag &amp; drop here</div>
+            <div class="dropzone-hint">PNG, JPG, or WebP up to 10MB</div>
+            <input type="file" id="item-image-input" accept="image/png, image/jpeg, image/webp" style="display: none;">
+          </div>
+
+          <div id="image-preview-wrapper" class="image-preview-wrapper">
+            <img id="image-preview" class="image-preview" src="" alt="Preview">
+            <button type="button" id="remove-image-btn" class="remove-img-btn" title="Remove photo">✕</button>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="item-description" class="form-label">
+            Detailed Description <span class="required">*</span>
+          </label>
+          <textarea 
+            id="item-description" 
+            class="form-control" 
+            placeholder="Provide a detailed description of the item..." 
+            required
+          ></textarea>
+          <small id="desc-hint" style="color: var(--text-dim); font-size: 0.8rem; margin-top: 0.35rem; display: block;">
+            Describe color, model, specific scratches, stickers, or distinctive marks.
+          </small>
+        </div>
+
+        <!-- Action Button -->
+        <button type="submit" id="submit-item-btn" class="btn btn-primary" style="width: 100%; padding: 0.95rem; font-size: 1rem; margin-top: 1rem;">
+          <span>Submit Report</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <img src="assets/logo.svg" alt="Logo" width="28" height="28">
+        <span style="font-weight: 600; color: #fff;">College Lost &amp; Found Portal</span>
+      </div>
+      <div style="display: flex; gap: 1.5rem; font-size: 0.85rem;">
+        <a href="index.html" style="color: var(--text-muted);">Browse Directory</a>
+        <a href="report.html" style="color: var(--text-muted);">Report an Item</a>
+        <a href="admin.html" style="color: var(--text-muted);">Admin Portal</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Campus Safety &amp; Student Affairs.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/common.js"></script>
+  <script type="module" src="js/report.js"></script>
+</body>
+</html>

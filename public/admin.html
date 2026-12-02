@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Moderation Portal | College Lost &amp; Found</title>
+  <meta name="description" content="College staff admin dashboard to review ownership claims, approve/reject claims, mark items returned, and manage campus lost and found records.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Campus Lost &amp; Found Logo" class="brand-logo">
+        <span class="brand-text">Campus<span style="color: var(--primary);">Lost&amp;Found</span></span>
+        <span class="brand-badge">Admin</span>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Browse Items</a></li>
+        <li><a href="report.html" class="nav-link">Report Item</a></li>
+        <li><a href="admin.html" class="nav-link active">Admin Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <span>Student View</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="min-height: 75vh; padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- ==========================================
+         1. LOGIN SECTION (Shown when unauthenticated)
+         ========================================== -->
+    <div id="admin-login-section" style="display: none; max-width: 440px; margin: 3rem auto;">
+      <div class="form-container" style="padding: 2.5rem 2rem;">
+        <div style="text-align: center; margin-bottom: 1.75rem;">
+          <img src="assets/logo.svg" alt="Admin Badge" width="56" height="56" style="margin: 0 auto 1rem;">
+          <h2 style="font-family: var(--font-heading); font-size: 1.65rem; font-weight: 700;">Admin Sign In</h2>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.35rem;">
+            Authenticate to manage campus claims and inventory
+          </p>
+        </div>
+
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="admin-username" class="form-label">Admin Username</label>
+            <input 
+              type="text" 
+              id="admin-username" 
+              class="form-control" 
+              placeholder="e.g. admin" 
+              value="admin"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password" class="form-label">Password</label>
+            <input 
+              type="password" 
+              id="admin-password" 
+              class="form-control" 
+              placeholder="••••••••" 
+              value="admin123"
+              required
+            >
+          </div>
+
+          <div style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 1.5rem; font-size: 0.8rem; color: #c7d2fe;">
+            💡 <strong>Demo Credentials:</strong><br>
+            Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>admin123</code>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">
+            Sign In to Admin Portal
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         2. DASHBOARD SECTION (Shown when authenticated)
+         ========================================== -->
+    <div id="admin-dashboard-section" style="display: none;">
+      <!-- Admin Top Header Strip -->
+      <div class="admin-header-strip">
+        <div class="admin-title-area">
+          <h1>Campus Moderation Dashboard</h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
+            Manage student claims, review proofs of ownership, and update item statuses.
+          </p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="admin-user-pill">
+            <span style="width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>
+            <span id="admin-user-name">Campus Administrator</span>
+          </div>
+          <button id="admin-logout-btn" class="btn btn-outline btn-sm">
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Metrics Strip -->
+      <div class="admin-stats-grid">
+        <div class="stat-widget">
+          <div class="stat-widget-label">Total Listings</div>
+          <div id="stat-total-items" class="stat-widget-val">--</div>
+        </div>
+        <div class="stat-widget">
+          <div class="stat-widget-label" style="color: #fbbf24;">Lost Reports</div>
+          <div id="stat-lost-items" class="stat-widget-val" style="color: #fbbf24;">--</div>
+        </div>
+        <div class="stat-widget">
+          <div class="stat-widget-label" style="color: #34d399;">Found Items</div>
+          <div id="stat-found-items" class="stat-widget-val" style="color: #34d399;">--</div>
+        </div>
+        <div class="stat-widget">
+          <div class="stat-widget-label" style="color: #f59e0b;">Pending Claims</div>
+          <div id="stat-pending-claims" class="stat-widget-val" style="color: #f59e0b;">--</div>
+        </div>
+        <div class="stat-widget">
+          <div class="stat-widget-label" style="color: #38bdf8;">Returned Items</div>
+          <div id="stat-returned-items" class="stat-widget-val" style="color: #38bdf8;">--</div>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="claims">
+          Claims Verification Hub
+        </button>
+        <button class="admin-tab" data-tab="items">
+          Item Inventory Management
+        </button>
+      </div>
+
+      <!-- TAB 1: CLAIMS VERIFICATION -->
+      <div id="tab-claims" class="admin-tab-pane" style="display: block;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem;">Submitted Ownership Claims</h3>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <label for="admin-claims-filter" style="font-size: 0.85rem; color: var(--text-muted);">Status:</label>
+            <select id="admin-claims-filter" class="custom-select" style="min-width: 140px; padding: 0.45rem 1.8rem 0.45rem 0.85rem;">
+              <option value="all">All Claims</option>
+              <option value="pending" selected>Pending Review</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Claim ID</th>
+                <th>Target Item</th>
+                <th>Claimer</th>
+                <th>Proof of Ownership</th>
+                <th>Status</th>
+                <th>Moderation Actions</th>
+              </tr>
+            </thead>
+            <tbody id="claims-table-body">
+              <!-- Dynamically populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: INVENTORY MANAGEMENT -->
+      <div id="tab-items" class="admin-tab-pane" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem;">All Campus Listings</h3>
+          <a href="report.html" class="btn btn-primary btn-sm">+ Post New Item</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Item &amp; Details</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="items-mgmt-table-body">
+              <!-- Dynamically populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <img src="assets/logo.svg" alt="Logo" width="28" height="28">
+        <span style="font-weight: 600; color: #fff;">College Lost &amp; Found Portal</span>
+      </div>
+      <div style="display: flex; gap: 1.5rem; font-size: 0.85rem;">
+        <a href="index.html" style="color: var(--text-muted);">Browse Directory</a>
+        <a href="report.html" style="color: var(--text-muted);">Report an Item</a>
+        <a href="admin.html" style="color: var(--text-muted);">Admin Portal</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Campus Safety &amp; Student Affairs.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/common.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
