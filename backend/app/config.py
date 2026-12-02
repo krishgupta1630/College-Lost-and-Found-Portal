@@ -4,13 +4,14 @@ from pathlib import Path
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 WORKSPACE_DIR = BASE_DIR.parent
-UPLOAD_DIR = BASE_DIR / "uploads"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+UPLOAD_DIR = Path("/tmp/uploads") if IS_VERCEL else (BASE_DIR / "uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 FRONTEND_DIR = WORKSPACE_DIR / "frontend"
 
 # Database
-DATABASE_FILE = BASE_DIR / "lost_and_found.db"
-DATABASE_URL = f"sqlite:///{DATABASE_FILE}"
+DATABASE_FILE = Path("/tmp/lost_and_found.db") if IS_VERCEL else (BASE_DIR / "lost_and_found.db")
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DATABASE_FILE}")
 
 # Security & JWT
 SECRET_KEY = os.getenv("SECRET_KEY", "campus-lost-and-found-super-secret-key-2026-secure")
